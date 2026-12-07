@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Make It Count — Planifiez mieux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0e2b21;--night2:#154030;--cream:#faf8f1;--paper:#fffefa;--ink:#13281f;--muted:#5c6d65;--line:#e3e8df;--lime:#d9f477;--lime2:#b9d94a;--mint:#8fd9b0;--green:#1d7a55;--rust:#b8431a;--sun:#f4c542;--sky:#3c5bd9;--shadow:0 30px 70px rgba(14,43,33,.16)}
+*{box-sizing:border-box}
+html{scroll-behavior:auto!important;overflow-anchor:none;scroll-padding-top:100px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Figtree,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.04;font-weight:900}
+p{margin:0}
+section[id]{scroll-margin-top:90px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px;display:block}
+.dark .eyebrow,.eyebrow.sun{color:var(--sun)}
+/* NAV */
+nav{position:sticky;top:0;z-index:30;background:var(--night);color:#fff}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:23px;letter-spacing:-.04em}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--lime);color:var(--night);display:grid;place-items:center;font-style:normal;font-size:19px;font-weight:900}
+.brand span{color:var(--lime)}
+.links{display:flex;gap:4px;align-items:center}
+.links button{padding:10px 17px;border-radius:99px;font-weight:700;font-size:16px;color:#c8ddd1;transition:.2s}
+.links button:hover{color:#fff;background:#ffffff14}
+.links button.on{background:var(--cream);color:var(--night)}
+.navr{display:flex;align-items:center;gap:14px}
+.lang-switch{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#9fb9ab}
+.lang-switch button{padding:3px 2px;color:inherit}
+.lang-switch button.active{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:99px;padding:16px 28px;font-weight:800;font-size:17px;transition:transform .18s,box-shadow .18s,background .18s;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn.lime{background:var(--lime);color:var(--night);box-shadow:0 6px 0 var(--lime2)}
+.btn.lime:hover{box-shadow:0 9px 0 var(--lime2)}
+.btn.lime:active{transform:translateY(3px);box-shadow:0 2px 0 var(--lime2)}
+.btn.ghost{border:2px solid #ffffff40;color:#fff}
+.btn.ghost:hover{background:#ffffff14}
+.btn.out{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.btn.out:hover{border-color:var(--ink)}
+.btn.dk{background:var(--night);color:#fff}
+.btn.sm{padding:11px 20px;font-size:15px}
+/* HERO */
+.dark{background:var(--night);color:#fff}
+.hero{padding:70px 0 96px;overflow:hidden;background:radial-gradient(ellipse at 80% 40%,#1c5640 0%,transparent 55%),var(--night)}
+.herogrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,80px);margin:6px 0 26px;color:var(--cream)}
+.hl{color:var(--lime)}
+.lead{font-size:20px;color:#c3d8cc;max-width:560px}
+.acts{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 18px}
+.note{font-size:14px;color:#8fada0}
+.hcards{display:flex;gap:16px;justify-content:center;align-items:center;perspective:900px}
+.hcard{flex:1;max-width:210px;background:#fff;color:var(--ink);border-radius:26px;padding:20px 16px;text-align:center;border:7px solid #07170f;box-shadow:0 24px 50px #0006;transition:transform .25s;animation:bob 5s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:290px;justify-content:center}
+.hcard:nth-child(2){margin-top:-34px;animation-delay:-1.6s;min-height:310px}
+.hcard:nth-child(3){animation-delay:-3.2s}
+.hcard:hover{transform:translateY(-8px) rotate(-1deg)}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;padding:5px 11px;border-radius:99px;color:#fff}
+.pill.g{background:var(--green)}.pill.b{background:var(--sky)}.pill.r{background:var(--rust)}.pill.s{background:var(--sun);color:var(--ink)}
+.hcard small{color:var(--muted);font-size:13px;line-height:1.3}
+.hcard .big{white-space:nowrap;font-size:44px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.hcard .lnk{font-size:13px;font-weight:800;color:var(--green);margin-top:6px}
+.c-g{color:var(--green)}.c-b{color:var(--sky)}.c-r{color:var(--rust)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+/* PROBLEM / SERVICE */
+.sec{padding:96px 0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.sec h2{font-size:clamp(34px,4.6vw,58px)}
+.sec h2 em,.faq h2 em{font-style:normal;color:var(--green)}
+.dots{display:grid;gap:22px;margin-top:34px}
+.dot{display:flex;gap:16px}
+.dot b{width:14px;height:14px;border-radius:50%;margin-top:9px;flex:none}
+.dot h3{font-size:20px;letter-spacing:-.02em;line-height:1.3;margin-bottom:2px}
+.dot p{color:var(--muted)}
+.stat{background:#fff;border:1px solid var(--line);border-radius:30px;padding:34px;box-shadow:0 14px 40px #0e2b2110}
+.stat .tag{display:inline-block;background:#eef6d3;color:#4a5d0b;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:99px;margin-bottom:12px}
+.stat .num{font-size:clamp(64px,8vw,104px);font-weight:900;letter-spacing:-.06em;color:var(--rust);line-height:1}
+.stat p.t{font-size:19px;margin:12px 0 24px}
+.stat hr{border:0;border-top:1px solid var(--line);margin:0 0 22px}
+.stat .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stat .row b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.stat .row span{color:var(--muted);font-size:14px}
+.stat .foot{font-size:13px;color:var(--muted);margin-top:18px}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px #0e2b2114}
+.icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:25px;margin-bottom:18px}
+.card h3{font-size:20px;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}
+.card p{color:var(--muted);font-size:16px}
+/* PROCESS */
+.process{background:#fff;border-block:1px solid var(--line)}
+.prgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start;margin-top:44px}
+.prlist{display:grid;gap:10px}
+.prbtn{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--cream);border:2px solid transparent;border-radius:20px;padding:16px 20px;font-weight:800;font-size:19px;letter-spacing:-.02em;transition:.2s}
+.prbtn:hover{border-color:var(--line);transform:translateX(4px)}
+.prbtn.on{background:var(--night);color:#fff}
+.prbtn .n{width:36px;height:36px;border-radius:50%;background:#e6ecde;display:grid;place-items:center;font-size:16px;flex:none}
+.prbtn.on .n{background:var(--lime);color:var(--night)}
+.prpanel{background:var(--night);color:#fff;border-radius:32px;padding:42px;min-height:360px;position:relative;overflow:hidden}
+.prpanel:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:#ffffff08}
+.prpanel .nb{font-size:90px;font-weight:900;color:var(--lime);letter-spacing:-.06em;line-height:1}
+.prpanel h3{font-size:36px;margin:10px 0 12px}
+.prpanel p.d{font-size:19px;color:#c3d8cc}
+.prpanel .get{margin-top:26px;background:#ffffff10;border:1px solid #ffffff22;border-radius:20px;padding:20px}
+.prpanel .get small{display:block;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sun);font-size:12px;margin-bottom:6px}
+.prpanel .btn{margin-top:26px}
+.pop{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* DEMO */
+.demohead{padding:80px 0 70px}
+.demohead h2{font-size:clamp(36px,5.2vw,68px);color:var(--cream)}
+.demohead .lead{margin-top:20px;max-width:640px}
+.demo{padding:60px 0 80px}
+.demogrid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.bars{display:flex;gap:10px;margin-bottom:30px}
+.bars button{flex:1;height:10px;border-radius:99px;background:#e4e0ee;transition:.3s;position:relative}
+.bars button:after{content:"";position:absolute;inset:-12px 0}
+.bars button.done{background:var(--green)}
+.bars button.on{background:var(--green)}
+.demo h3{font-size:clamp(34px,4.2vw,52px);margin-bottom:16px}
+.demo .dp{font-size:19px;color:var(--muted);max-width:560px}
+.infobox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin:26px 0;max-width:560px}
+.infobox b{display:block;font-size:17px;margin-bottom:4px}
+.infobox span{color:var(--muted);font-size:16px}
+.dbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.restart{display:inline-block;margin-top:22px;color:var(--rust);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.simnote{font-size:13px;color:var(--muted);margin-top:20px;max-width:560px}
+.phone{width:100%;max-width:340px;margin:0 auto;background:#07170f;border-radius:50px;padding:13px;box-shadow:var(--shadow);position:sticky;top:96px}
+.screen{background:var(--cream);border-radius:38px;height:600px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:14px 22px 4px;font-size:12px;font-weight:700}
+.sbody{flex:1;padding:6px 16px 8px;overflow:hidden}
+.scr{display:none;animation:pop .35s ease}.scr.on{display:block}
+.shead{display:flex;justify-content:space-between;align-items:baseline;margin:4px 4px 14px}
+.shead b{font-size:22px;letter-spacing:-.03em}
+.shead span{font-size:12px;color:var(--muted)}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.pcard.c{text-align:center}
+.pcard .lab{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:6px}
+.pcard .lab output{color:var(--green);font-weight:900}
+.pcard input[type=range]{width:100%;accent-color:var(--green);margin:4px 0 10px;height:26px}
+.pcard small{color:var(--muted);font-size:13px}
+.pcard .bigv{font-size:48px;font-weight:900;letter-spacing:-.05em;line-height:1.05}
+.pcard .bigv.g{color:var(--green)}
+.meter{height:12px;border-radius:99px;background:#e8ebe2;overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--green));border-radius:99px;transition:width .4s}
+.kv{display:flex;justify-content:space-between;padding:6px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.kv:last-child{border:0}.kv b{font-weight:800}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff;padding:8px 6px 14px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--muted)}
+.tabs button i{width:26px;height:26px;border-radius:9px;background:#e8ebe2;transition:.2s}
+.tabs button.on{color:var(--green)}.tabs button.on i{background:var(--green)}
+/* FAQ */
+.faq{padding:96px 0}
+.faq h2{font-size:clamp(34px,4.6vw,58px)}
+.fcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:.25s}
+.fcard:hover{box-shadow:0 16px 34px #0e2b2112}
+.fcard h3{font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.fcard .ans{color:var(--muted);display:none}
+.fcard.open .ans{display:block;animation:pop .3s}
+.fcard .tg{margin-top:auto;font-weight:800;color:var(--rust);text-align:left}
+.fcard.x{display:none}.fcards.all .fcard.x{display:flex}
+.fmore{margin-top:26px}
+/* CTA */
+.cta{padding:90px 0 80px}
+.ctagrid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.cta h2{font-size:clamp(38px,5.4vw,70px);color:var(--cream)}
+.cta .lead{margin-top:20px}
+.ctacard{background:var(--night2);border-radius:30px;padding:34px}
+.ctacard h3{font-size:24px;letter-spacing:-.02em}
+.ctacard p{color:#c3d8cc;margin:8px 0 22px}
+.ctacard .btn{width:100%}
+.ctacard small{display:block;margin-top:14px;color:#8fada0;font-size:13px}
+footer{background:var(--night);color:#9db8ab;padding:30px 0;border-top:1px solid #ffffff14;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* DIALOG */
+dialog{border:0;border-radius:26px;padding:0;width:min(560px,calc(100% - 24px));box-shadow:0 25px 80px #0005;color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:#071a12b0;backdrop-filter:blur(4px)}
+.modal{padding:30px}.modal h2{font-size:32px;margin-bottom:8px}
+.modal label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+.modal input:not([type=checkbox]),.modal select{width:100%;padding:13px;border:2px solid var(--line);border-radius:14px;font:inherit;background:#fff}
+.modal input:focus,.modal select:focus{outline:0;border-color:var(--green)}
+.modal .close{float:right;width:36px;height:36px;border-radius:50%;background:#edf0e8;font-size:20px}
+.modal .btn{margin-top:18px}
+.error{color:#b3261e;font-size:14px;margin-top:10px}
+.success{background:#eef6d3;padding:22px;border-radius:20px}
+.muted{color:var(--muted)}
+@media(max-width:980px){.herogrid,.two,.prgrid,.demogrid,.ctagrid{grid-template-columns:1fr;gap:44px}.cards4{grid-template-columns:repeat(2,1fr)}.fcards{grid-template-columns:1fr 1fr}.phone{position:static}}
+@media(max-width:700px){
+ .wrap{padding:0 20px}.navin{flex-wrap:wrap;gap:10px}.links{order:3;width:100%;justify-content:space-between;overflow-x:auto}.links{gap:0}.links button{padding:8px 5px;font-size:12.5px;white-space:nowrap}
+ .navbtn{display:none}.hero{padding:44px 0 64px}.lead{font-size:18px}
+ .hcards{overflow-x:auto;justify-content:flex-start;padding:30px 4px 14px;scroll-snap-type:x mandatory}.hcard{flex:0 0 190px;scroll-snap-align:center}
+ .sec,.faq{padding:64px 0}.cards4,.fcards{grid-template-columns:1fr}.prpanel{padding:28px}.stat{padding:24px}.demohead{padding:56px 0 44px}
+ .btn{padding:15px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><div class="wrap navin">
+ <button class="brand" data-section="accueil" aria-label="Make It Count"><i>✓</i><div>Make It <span>Count.</span></div></button>
+ <div class="links"><button data-section="service" data-i="nav_service"></button><button data-section="process" data-i="nav_process"></button><button data-section="calcul" data-i="nav_calc"></button><button data-section="faq" data-i="nav_faq"></button></div>
+ <div class="navr"><div class="lang-switch" aria-label="Language"><button id="langFR" type="button">FR</button><span>/</span><button id="langEN" type="button">EN</button></div><button class="btn lime sm navbtn" data-open data-i="nav_cta"></button></div>
+</div></nav>
+<main>
+<section class="hero dark" id="accueil"><div class="wrap herogrid">
+ <div><span class="eyebrow sun" data-i="h_eyebrow"></span><h1 data-i="h_h1"></h1><p class="lead" data-i="h_lead"></p>
+ <div class="acts"><button class="btn lime" data-open data-i="h_b1"></button><button class="btn ghost" data-section="calcul" data-i="h_b2"></button></div><p class="note" data-i="h_note"></p></div>
+ <div class="hcards">
+  <button class="hcard" data-section="calcul" data-go="2"><span class="pill g" data-i="hc1_t"></span><small data-i="hc1_a"></small><span class="big c-g" id="hc1">180</span><small data-i="hc1_c"></small><span class="lnk" data-i="hc1_l"></span></button>
+  <button class="hcard" data-section="calcul" data-go="1"><span class="pill b" data-i="hc2_t"></span><small data-i="hc2_a"></small><span class="big c-b" id="hc2">6 %</span><small data-i="hc2_c"></small><span class="lnk" data-i="hc2_l"></span></button>
+  <button class="hcard" data-section="calcul" data-go="3"><span class="pill s" data-i="hc3_t"></span><small data-i="hc3_a"></small><span class="big c-r" id="hc3">476 $</span><small data-i="hc3_c"></small><span class="lnk" data-i="hc3_l"></span></button>
+ </div></div></section>
+
+<section class="sec" id="service"><div class="wrap">
+ <div class="two"><div><span class="eyebrow" data-i="p_eyebrow"></span><h2 data-i="p_h2"></h2>
+  <div class="dots">
+   <div class="dot"><b style="background:var(--rust)"></b><div><h3 data-i="p1_h"></h3><p data-i="p1_p"></p></div></div>
+   <div class="dot"><b style="background:var(--sun)"></b><div><h3 data-i="p2_h"></h3><p data-i="p2_p"></p></div></div>
+   <div class="dot"><b style="background:var(--green)"></b><div><h3 data-i="p3_h"></h3><p data-i="p3_p"></p></div></div>
+  </div></div>
+  <div class="stat"><span class="tag" data-i="sc_tag"></span><div class="num" data-i="sc_big"></div><p class="t" data-i="sc_txt"></p><hr><div class="row"><div><b data-i="sc_a"></b><span data-i="sc_al"></span></div><div><b data-i="sc_b"></b><span data-i="sc_bl"></span></div></div><p class="foot" data-i="sc_foot"></p></div></div>
+ <div class="cards4">
+  <article class="card"><div class="icon" style="background:#e6f4ec">📊</div><h3 data-i="c1_h"></h3><p data-i="c1_p"></p></article>
+  <article class="card"><div class="icon" style="background:#fbf1cf">⏱️</div><h3 data-i="c2_h"></h3><p data-i="c2_p"></p></article>
+  <article class="card"><div class="icon" style="background:#e5e9fb">🤝</div><h3 data-i="c3_h"></h3><p data-i="c3_p"></p></article>
+  <article class="card"><div class="icon" style="background:#f7e1d8">♻️</div><h3 data-i="c4_h"></h3><p data-i="c4_p"></p></article>
+ </div></div></section>
+
+<section class="sec process" id="process"><div class="wrap">
+ <span class="eyebrow" data-i="pr_eyebrow"></span><h2 data-i="pr_h2"></h2><p class="muted" style="margin-top:16px;font-size:19px;max-width:620px" data-i="pr_lead"></p>
+ <div class="prgrid"><div class="prlist" id="prlist"></div><div class="prpanel" id="prpanel"></div></div></div></section>
+
+<section id="calcul"><div class="dark demohead"><div class="wrap"><span class="eyebrow sun" data-i="d_eyebrow"></span><h2 data-i="d_h2"></h2><p class="lead" data-i="d_lead"></p></div></div>
+ <div class="demo"><div class="wrap demogrid">
+  <div>
+   <div class="bars" id="bars"><button aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button><button aria-label="4"></button></div>
+   <span class="eyebrow" id="dstep"></span><h3 id="dh"></h3><p class="dp" id="dp"></p>
+   <div class="infobox"><b id="dbt"></b><span id="dbx"></span></div>
+   <div class="dbtns"><button class="btn out" id="dback" data-i="d_back"></button><button class="btn dk" id="dnext" data-i="d_next"></button><button class="btn lime" id="dtalk" data-open data-i="d_talk"></button></div>
+   <button class="restart" id="drestart" data-i="d_restart"></button>
+   <p class="simnote" data-i="ph_sim"></p>
+  </div>
+  <div class="phone"><div class="screen">
+   <div class="sbar"><span>9:41</span><span>●●● 5G</span></div>
+   <div class="sbody">
+    <div class="scr" data-s="0"><div class="shead"><b data-i="ph_app"></b><span data-i="ph_ev"></span></div>
+     <div class="pcard"><div class="lab"><span data-i="ph_n"></span><output id="o1">200</output></div><input id="c1" type="range" min="20" max="1000" step="10" value="200"><div class="lab"><span data-i="ph_price"></span><output id="o4">28 $</output></div><input id="c4" type="range" min="10" max="80" step="1" value="28"></div>
+     <div class="pcard c"><small data-i="ph_full"></small><div class="bigv" id="full">5 600 $</div><small id="fullx">200 × 28 $</small></div></div>
+    <div class="scr" data-s="1"><div class="shead"><b data-i="ph_app"></b><span data-i="ph_att"></span></div>
+     <div class="pcard"><div class="lab"><span data-i="ph_pct"></span><output id="o2">85 %</output></div><input id="c2" type="range" min="50" max="100" step="1" value="85"><div class="lab"><span data-i="ph_m"></span><output id="o3">6 %</output></div><input id="c3" type="range" min="0" max="50" step="1" value="6"></div>
+     <div class="pcard c"><small data-i="ph_present"></small><div class="bigv" id="pres">170</div><small id="presx"></small></div></div>
+    <div class="scr" data-s="2"><div class="shead"><b data-i="ph_app"></b><span data-i="ph_plan"></span></div>
+     <div class="pcard c"><span class="pill g" data-i="hc1_t"></span><div><small data-i="ph_rec"></small></div><div class="bigv g" id="r1">180</div><small id="rn"></small><div class="meter"><i id="bar" style="width:90%"></i></div></div>
+     <div class="pcard"><div class="kv"><span data-i="ph_present"></span><b id="k1">170</b></div><div class="kv"><span data-i="ph_marg"></span><b id="k2">6 %</b></div><div class="kv"><span data-i="ph_less"></span><b id="k3">20</b></div></div></div>
+    <div class="scr" data-s="3"><div class="shead"><b data-i="ph_app"></b><span data-i="ph_bil"></span></div>
+     <div class="pcard c"><small data-i="ph_keptlbl"></small><div class="bigv g" id="r4">+ 476 $</div><small id="r5"></small></div>
+     <div class="pcard"><div class="kv"><span data-i="ph_saved"></span><b id="r2">560 $</b></div><div class="kv"><span data-i="ph_fee"></span><b id="r3">− 84 $</b></div><div class="kv"><span data-i="ph_kept"></span><b id="r4b">476 $</b></div></div>
+     <div class="pcard"><div class="lab"><span data-i="ph_comm"></span><output id="o5">15 %</output></div><input id="c5" type="range" min="5" max="100" step="1" value="15"></div></div>
+   </div>
+   <div class="tabs" id="tabs"><button><i></i><span data-i="ph_ev"></span></button><button><i></i><span data-i="ph_att"></span></button><button><i></i><span data-i="ph_plan"></span></button><button><i></i><span data-i="ph_bil"></span></button></div>
+  </div></div></div></div></section>
+
+<section class="faq" id="faq"><div class="wrap"><span class="eyebrow" data-i="f_eyebrow"></span><h2 data-i="f_h2"></h2>
+ <div class="fcards" id="fcards">
+  <article class="fcard"><h3 data-i="q1"></h3><p class="ans" data-i="a1"></p><button class="tg" data-i="f_read"></button></article>
+  <article class="fcard"><h3 data-i="q2"></h3><p class="ans" data-i="a2"></p><button class="tg" data-i="f_read"></button></article>
+  <article class="fcard"><h3 data-i="q3"></h3><p class="ans" data-i="a3"></p><button class="tg" data-i="f_read"></button></article>
+  <article class="fcard x"><h3 data-i="q4"></h3><p class="ans" data-i="a4"></p><button class="tg" data-i="f_read"></button></article>
+  <article class="fcard x"><h3 data-i="q5"></h3><p class="ans" data-i="a5"></p><button class="tg" data-i="f_read"></button></article>
+  <article class="fcard x"><h3 data-i="q6"></h3><p class="ans" data-i="a6"></p><button class="tg" data-i="f_read"></button></article>
+ </div><button class="btn out fmore" id="fmore"></button></div></section>
+
+<section class="dark cta" id="contact"><div class="wrap ctagrid"><div><h2 data-i="cta_h"></h2><p class="lead" data-i="cta_p"></p></div>
+ <div class="ctacard"><h3 data-i="cta_card"></h3><p data-i="cta_card_p"></p><button class="btn lime" data-open data-i="cta_btn"></button><small data-i="cta_small"></small></div></div></section>
+</main>
+<footer><div class="wrap"><span data-i="foot"></span></div></footer>
+
+<dialog id="dlg"><div class="modal"><button class="close" id="close" aria-label="Close">×</button>
+ <div id="formpart"><h2 data-i="m_h"></h2><p class="muted" data-i="m_p"></p>
+ <form id="f"><label data-i="m_org"></label><select id="t" required><option value="" data-i="m_choose"></option><option data-i="m_o1"></option><option data-i="m_o2"></option><option data-i="m_o3"></option><option data-i="m_o4"></option></select>
+ <label data-i="m_cnt"></label><select id="q" required><option value="" data-i="m_choose"></option><option data-i="m_c1"></option><option data-i="m_c2"></option><option data-i="m_c3"></option></select>
+ <label data-i="m_con"></label><select id="p" required><option value="" data-i="m_choose"></option><option data-i="m_p1"></option><option data-i="m_p2"></option><option data-i="m_p3"></option><option data-i="m_p4"></option><option data-i="m_p5"></option></select>
+ <label data-i="m_mail"></label><input id="e" type="email" data-ip="m_ph" required>
+ <label><span data-i="m_tel"></span> <span class="muted" style="font-weight:400" data-i="m_opt"></span></label><input id="phone" type="tel" data-ip="m_tph">
+ <label id="consentLabel" style="display:none;font-weight:500"><input id="cc" type="checkbox" style="width:auto"> <span data-i="m_consent"></span></label>
+ <p class="error" id="er"></p><button class="btn dk" type="submit" data-i="m_send"></button></form></div>
+ <div id="done" hidden><div class="success"><h2 data-i="m_ok"></h2><p id="sm"></p><p data-i="m_ok2" style="margin-top:10px"></p><button class="btn dk" id="ok" data-i="m_close"></button></div></div></div></dialog>
+
+<script>
+(()=>{
+const T={fr:{"nav_service": "Notre service", "nav_process": "Notre approche", "nav_calc": "Les économies", "nav_faq": "FAQ", "nav_cta": "Parlons de votre événement ↗", "h_eyebrow": "Pour agences, associations et entreprises", "h_h1": "Chaque achat.<br>Chaque détail.<br><span class=\"hl\">Ça compte.</span>", "h_lead": "Make It Count transforme les données de vos événements en quantités à commander. Moins de surplus, un budget protégé, des décisions prises en confiance.", "h_b1": "Parlons de votre événement ↗", "h_b2": "Essayer la démo →", "h_note": "Aucun logiciel à installer. Aucune économie n’est garantie.", "hc1_t": "PLAN", "hc1_a": "Repas recommandés", "hc1_c": "sur 200 inscrits", "hc1_l": "Voir comment →", "hc2_t": "MARGE", "hc2_a": "Marge de sécurité", "hc2_c": "contre les imprévus", "hc2_l": "Ajuster la marge →", "hc3_t": "BILAN", "hc3_a": "Économie conservée", "hc3_c": "exemple illustratif", "hc3_l": "Voir le bilan →", "p_eyebrow": "Le problème", "p_h2": "Ce n’est pas un manque de rigueur. Prévoir, c’est difficile.", "p1_h": "Inscrit ne veut pas dire présent", "p1_p": "Tout le monde qui s’inscrit ne se présente pas, mais la commande, elle, se fait à l’avance.", "p2_h": "La marge se devine", "p2_p": "Sans données, la marge de sécurité est souvent un chiffre choisi au hasard.", "p3_h": "Le bilan se perd", "p3_p": "Après l’événement, les leçons sont rarement conservées pour le suivant.", "sc_tag": "Exemple illustratif", "sc_big": "560 $", "sc_txt": "d’économie estimée dans notre exemple : 20 repas de moins à commander, à 28 $ chacun.", "sc_a": "200 → 180", "sc_al": "repas : inscrits → recommandés", "sc_b": "170", "sc_bl": "présents estimés (85 %)", "sc_foot": "Estimation non garantie. Elle dépend de vos hypothèses.", "s_eyebrow": "Ce que nous faisons", "s_h2": "Moins de gaspillage.<br><em>Plus de maîtrise.</em>", "c1_h": "Un plan personnalisé", "c1_p": "Des quantités recommandées pour les repas, boissons et matériel, selon votre événement.", "c2_h": "Du temps retrouvé", "c2_p": "Une analyse structurée qui réduit les estimations manuelles et les calculs répétitifs.", "c3_h": "Vous gardez le contrôle", "c3_p": "Nos recommandations vous éclairent. Vous choisissez et passez vos propres commandes.", "c4_h": "Une amélioration continue", "c4_p": "Le bilan de chaque événement enrichit les prévisions des suivants.", "pr_eyebrow": "Notre approche", "pr_h2": "De vos données<br>à vos décisions.", "pr_lead": "Un accompagnement simple, structuré et adapté à votre réalité. Cliquez sur une étape.", "pr1": "Consultation", "pr1_p": "Nous discutons de votre événement, budget et besoins.", "pr1_x": "Un périmètre clair et une marge de risque convenue avant de commencer.", "pr2": "Vos données", "pr2_p": "Vous partagez les inscriptions, budgets et historiques disponibles.", "pr2_x": "Un chiffrier suffit : inscriptions, budget, type d’événement. Les historiques et taux de présence sont utiles, mais facultatifs.", "pr3": "Votre plan", "pr3_p": "Nous préparons des recommandations avec marges de sécurité.", "pr3_x": "Un plan d’achats personnalisé : quantités recommandées, marge de sécurité et hypothèses de calcul pour chaque poste.", "pr4": "Ajustements", "pr4_p": "Nous adaptons le plan si vos inscriptions évoluent.", "pr4_x": "Vous pouvez valider ou ajuster les recommandations. Vous passez vos propres commandes.", "pr5": "Votre bilan", "pr5_p": "Nous comparons les recommandations et les résultats réels.", "pr5_x": "Nous comparons les recommandations aux quantités réellement utilisées et documentons les économies nettes vérifiées.", "pr_get": "Ce que vous recevez", "pr_step": "Étape {n}", "pr_cta": "Discuter de vos besoins ↗", "d_eyebrow": "Démo interactive", "d_h2": "Essayez Make It Count<br>en 1 minute.", "d_lead": "Touchez les curseurs dans le téléphone pour suivre un événement, de l’inscription jusqu’au bilan. Exemple illustratif, non garanti.", "d_step": "ÉTAPE {n} SUR 4", "d1_h": "Commencez par votre événement.", "d1_p": "Indiquez le nombre d’inscrits et le prix par repas dans le téléphone. Tout se met à jour en direct.", "d1_bt": "Ce ne sont pas vos chiffres", "d1_bx": "Ces valeurs servent seulement à explorer. Votre plan utilisera vos vraies données.", "d2_h": "Estimez la présence.", "d2_p": "Toutes les personnes inscrites ne viennent pas. Choisissez un taux de présence, puis une marge de sécurité pour couvrir l’imprévu.", "d2_bt": "La marge vous protège", "d2_bx": "Plus elle est grande, moins vous risquez de manquer de nourriture.", "d3_h": "Voici votre plan.", "d3_p": "Nous recommandons un nombre de repas selon la présence et la marge choisies.", "d3_bt": "Rien n’est imposé", "d3_bx": "Le plan éclaire vos décisions. Vous passez vous-même la commande.", "d4_h": "Votre bilan, en un coup d’œil.", "d4_p": "L’économie estimée, la commission et ce qui reste dans votre budget.", "d4_bt": "Calcul transparent", "d4_bx": "La commission s’applique seulement sur les économies nettes vérifiées. Aucune économie n’est garantie.", "d_back": "← Retour", "d_next": "Étape suivante →", "d_restart": "Recommencer la démo", "d_talk": "Ça me plaît, parlons-en ↗", "ph_app": "Make It Count", "ph_ev": "Événement", "ph_att": "Présence", "ph_plan": "Plan", "ph_bil": "Bilan", "ph_n": "Participants inscrits", "ph_price": "Prix par repas", "ph_full": "Si on commande pour tout le monde", "ph_pct": "Présence estimée", "ph_m": "Marge de sécurité", "ph_present": "Présents estimés", "ph_rec": "Repas recommandés", "ph_on": "sur {n} inscrits", "ph_less": "Repas de moins à commander", "ph_marg": "Marge appliquée", "ph_comm": "Commission illustrative", "ph_saved": "Économie estimée", "ph_fee": "Commission estimée", "ph_kept": "Économie conservée", "ph_keptlbl": "Gardé dans votre budget", "ph_n0": "Avec ces hypothèses, aucune économie estimée.", "ph_n1": "Estimation à titre indicatif seulement.", "ph_sim": "La simulation porte uniquement sur les repas.", "f_eyebrow": "FAQ", "f_h2": "Vos questions,<br><em>en toute transparence.</em>", "f_read": "Lire la réponse →", "f_hide": "Masquer ↑", "f_all": "Toutes les questions →", "f_less": "Moins de questions ↑", "q1": "Les prévisions sont-elles fiables?", "a1": "Les prévisions dépendent de la qualité des données et du contexte. Les hypothèses sont présentées et corrigées au fil des bilans. Aucune économie n’est garantie.", "q2": "Et si on manque de nourriture?", "a2": "Chaque plan inclut une marge de sécurité, ajustable selon votre tolérance au risque. Vous gardez le contrôle des commandes.", "q3": "Mes données sont-elles protégées?", "a3": "Nous demandons uniquement les données nécessaires au mandat. Le périmètre et les règles de confidentialité sont définis avant le partage.", "q4": "Dois-je installer un logiciel?", "a4": "Non. Il s’agit d’un service d’analyse clé en main.", "q5": "Combien coûte le service?", "a5": "Une commission calculée sur les économies nettes vérifiées. Le taux et la méthode sont convenus avant tout engagement.", "q6": "Les économies sont-elles garanties?", "a6": "Non. Elles dépendent des données, des besoins et du contexte de chaque événement.", "cta_h": "Parlons de votre<br>événement.", "cta_p": "Quelques questions pour préparer notre discussion, sans engagement.", "cta_card": "Ça prend 1 minute ⏱️", "cta_card_p": "Trois questions et votre courriel, c’est tout.", "cta_btn": "Parlons de votre événement ↗", "cta_small": "Nous vous contactons seulement pour discuter de votre événement.", "foot": "Make It Count · Prévision et optimisation événementielles", "m_h": "Parlons de votre événement.", "m_p": "Quelques questions pour préparer notre discussion. Cette demande nous permettra de mieux comprendre vos besoins afin de vous proposer nos services.", "m_org": "Type d’organisation", "m_choose": "Choisir…", "m_o1": "Agence événementielle", "m_o2": "Association ou ordre professionnel", "m_o3": "Entreprise (événements internes)", "m_o4": "Autre", "m_cnt": "Nombre d’événements par année", "m_c1": "1 à 3", "m_c2": "4 à 10", "m_c3": "Plus de 10", "m_con": "Votre principale préoccupation", "m_p1": "Fiabilité des prévisions", "m_p2": "Risque de manquer de nourriture", "m_p3": "Confidentialité des données", "m_p4": "Temps de partage des données", "m_p5": "Autre", "m_mail": "Courriel", "m_tel": "Téléphone", "m_opt": "(facultatif)", "m_consent": "J’accepte d’être contacté(e) à propos de cette consultation.", "m_send": "Envoyer la demande ↗", "m_ok": "Merci pour votre intérêt!", "m_ok2": "Merci! Vos réponses nous aideront à préparer une proposition adaptée à votre événement. Nous vous contacterons pour discuter de vos besoins, sans engagement.", "m_close": "Fermer", "e1": "Veuillez répondre aux trois questions.", "e2": "Veuillez entrer un courriel valide.", "e3": "Veuillez confirmer votre consentement pour être contacté(e).", "m_events": "événement(s) par année", "m_ph": "nom@exemple.com", "m_tph": "(514) 123-4567"},en:{"nav_service": "Our services", "nav_process": "Our approach", "nav_calc": "Savings", "nav_faq": "FAQ", "nav_cta": "Let’s talk about your event ↗", "h_eyebrow": "For agencies, associations and companies", "h_h1": "Every purchase.<br>Every detail.<br><span class=\"hl\">It counts.</span>", "h_lead": "Make It Count turns your event data into quantities to order. Less excess, a protected budget, decisions made with confidence.", "h_b1": "Let’s talk about your event ↗", "h_b2": "Try the demo →", "h_note": "No software to install. No savings are guaranteed.", "hc1_t": "PLAN", "hc1_a": "Recommended meals", "hc1_c": "out of 200 registered", "hc1_l": "See how →", "hc2_t": "MARGIN", "hc2_a": "Safety margin", "hc2_c": "against surprises", "hc2_l": "Adjust the margin →", "hc3_t": "REVIEW", "hc3_a": "Savings retained", "hc3_c": "illustrative example", "hc3_l": "See the review →", "p_eyebrow": "The problem", "p_h2": "It’s not a lack of rigor. Forecasting is hard.", "p1_h": "Registered doesn’t mean present", "p1_p": "Not everyone who registers shows up, but the order has to be placed ahead of time.", "p2_h": "The margin is a guess", "p2_p": "Without data, the safety margin is often a number picked at random.", "p3_h": "The lessons get lost", "p3_p": "After the event, the lessons are rarely kept for the next one.", "sc_tag": "Illustrative example", "sc_big": "$560", "sc_txt": "in estimated savings in our example: 20 fewer meals to order, at $28 each.", "sc_a": "200 → 180", "sc_al": "meals: registered → recommended", "sc_b": "170", "sc_bl": "estimated attendees (85%)", "sc_foot": "Estimate not guaranteed. It depends on your assumptions.", "s_eyebrow": "What we do", "s_h2": "Less waste.<br><em>More control.</em>", "c1_h": "A personalized plan", "c1_p": "Recommended quantities for food, drinks and supplies, tailored to your event.", "c2_h": "Time saved", "c2_p": "Structured analysis that reduces manual estimates and repetitive calculations.", "c3_h": "You stay in control", "c3_p": "Our recommendations guide you. You decide and place your own orders.", "c4_h": "Continuous improvement", "c4_p": "Each event review improves forecasts for the next ones.", "pr_eyebrow": "Our approach", "pr_h2": "From your data<br>to your decisions.", "pr_lead": "Simple, structured support tailored to your needs. Click a step.", "pr1": "Consultation", "pr1_p": "We discuss your event, budget and needs.", "pr1_x": "A clear scope and an agreed level of risk before we start.", "pr2": "Your data", "pr2_p": "You share attendance, budgets and available history.", "pr2_x": "A spreadsheet is enough: registrations, budget, event type. History and attendance rates help, but are optional.", "pr3": "Your plan", "pr3_p": "We prepare recommendations with safety margins.", "pr3_x": "A personalized purchasing plan: recommended quantities, safety margin and calculation assumptions for each category.", "pr4": "Adjustments", "pr4_p": "We adjust the plan if registration numbers change.", "pr4_x": "You can review or adjust the recommendations. You place your own orders.", "pr5": "Your review", "pr5_p": "We compare recommendations with actual results.", "pr5_x": "We compare the recommendations with the quantities actually used and document verified net savings.", "pr_get": "What you receive", "pr_step": "Step {n}", "pr_cta": "Discuss your needs ↗", "d_eyebrow": "Interactive demo", "d_h2": "Try Make It Count<br>in 1 minute.", "d_lead": "Touch the sliders in the phone to follow an event, from registration to review. Illustrative example, not guaranteed.", "d_step": "STEP {n} OF 4", "d1_h": "Start with your event.", "d1_p": "Enter the number of registered guests and the price per meal in the phone. Everything updates live.", "d1_bt": "These aren’t your numbers", "d1_bx": "These values are only for exploring. Your plan will use your real data.", "d2_h": "Estimate attendance.", "d2_p": "Not everyone registered will come. Choose an attendance rate, then a safety margin to cover the unexpected.", "d2_bt": "The margin protects you", "d2_bx": "The larger it is, the lower your risk of running out of food.", "d3_h": "Here’s your plan.", "d3_p": "We recommend a number of meals based on the attendance and margin you chose.", "d3_bt": "Nothing is imposed", "d3_bx": "The plan informs your decisions. You place the order yourself.", "d4_h": "Your review, at a glance.", "d4_p": "The estimated savings, the fee and what stays in your budget.", "d4_bt": "Transparent calculation", "d4_bx": "The fee only applies to verified net savings. No savings are guaranteed.", "d_back": "← Back", "d_next": "Next step →", "d_restart": "Restart the demo", "d_talk": "I like it, let’s talk ↗", "ph_app": "Make It Count", "ph_ev": "Event", "ph_att": "Attendance", "ph_plan": "Plan", "ph_bil": "Review", "ph_n": "Registered participants", "ph_price": "Price per meal", "ph_full": "If we order for everyone", "ph_pct": "Estimated attendance", "ph_m": "Safety margin", "ph_present": "Estimated attendees", "ph_rec": "Recommended meals", "ph_on": "out of {n} registered", "ph_less": "Fewer meals to order", "ph_marg": "Margin applied", "ph_comm": "Illustrative commission", "ph_saved": "Estimated savings", "ph_fee": "Estimated fee", "ph_kept": "Savings retained", "ph_keptlbl": "Kept in your budget", "ph_n0": "With these assumptions, no savings are estimated.", "ph_n1": "Illustrative estimate only.", "ph_sim": "The simulation covers meals only.", "f_eyebrow": "FAQ", "f_h2": "Your questions,<br><em>with transparency.</em>", "f_read": "Read the answer →", "f_hide": "Hide ↑", "f_all": "All questions →", "f_less": "Fewer questions ↑", "q1": "Are the forecasts reliable?", "a1": "Forecasts depend on data quality and context. Assumptions are presented and refined after each event. No savings are guaranteed.", "q2": "What if we run out of food?", "a2": "Each plan includes an adjustable safety margin. You remain in control of orders.", "q3": "Is my data protected?", "a3": "We only request data needed for the engagement. Scope and privacy rules are agreed upon before sharing.", "q4": "Do I need to install software?", "a4": "No. This is a turnkey analysis service.", "q5": "How much does the service cost?", "a5": "A commission based on verified net savings. The rate and method are agreed upon before engagement.", "q6": "Are savings guaranteed?", "a6": "No. They depend on each event’s data, needs and context.", "cta_h": "Let’s talk about<br>your event.", "cta_p": "A few questions to prepare our discussion, with no obligation.", "cta_card": "It takes 1 minute ⏱️", "cta_card_p": "Three questions and your email, that’s all.", "cta_btn": "Let’s talk about your event ↗", "cta_small": "We only contact you to discuss your event.", "foot": "Make It Count · Event forecasting and optimization", "m_h": "Let’s talk about your event.", "m_p": "A few questions to prepare our discussion. This request helps us understand your needs so we can propose our services.", "m_org": "Organization type", "m_choose": "Choose…", "m_o1": "Event agency", "m_o2": "Association or professional order", "m_o3": "Company (internal events)", "m_o4": "Other", "m_cnt": "Events per year", "m_c1": "1 to 3", "m_c2": "4 to 10", "m_c3": "More than 10", "m_con": "Your main concern", "m_p1": "Forecast reliability", "m_p2": "Risk of running out of food", "m_p3": "Data privacy", "m_p4": "Time required to share data", "m_p5": "Other", "m_mail": "Email", "m_tel": "Phone", "m_opt": "(optional)", "m_consent": "I agree to be contacted about this consultation.", "m_send": "Send request ↗", "m_ok": "Thank you for your interest!", "m_ok2": "Thank you! Your answers will help us prepare a proposal tailored to your event. We will contact you to discuss your needs, with no obligation.", "m_close": "Close", "e1": "Please answer the three questions.", "e2": "Please enter a valid email address.", "e3": "Please confirm your consent to be contacted.", "m_events": "event(s) per year", "m_ph": "name@example.com", "m_tph": "(514) 123-4567"}};
+let lang='fr',step=0,pr=0;
+const $=id=>document.getElementById(id);
+const t=k=>T[lang][k]||k;
+const money=n=>lang==='fr'?Math.round(n).toLocaleString('fr-CA')+' $':'$'+Math.round(n).toLocaleString('en-CA');
+const pct=n=>lang==='fr'?n+' %':n+'%';
+const num=n=>Math.round(n).toLocaleString(lang==='fr'?'fr-CA':'en-CA');
+/* calc */
+const V=()=>({n:+$('c1').value,att:+$('c2').value,m:+$('c3').value,price:+$('c4').value,rate:+$('c5').value});
+const compute=()=>{const v=V();const present=Math.round(v.n*v.att/100);const rec=Math.round(v.n*v.att/100*(1+v.m/100));const saved=Math.max(0,v.n-rec)*v.price;const fee=Math.round(saved*v.rate/100);return{...v,present,rec,saved,fee,kept:saved-fee,less:Math.max(0,v.n-rec)}};
+function calc(){const c=compute();
+ $('o1').textContent=num(c.n);$('o2').textContent=pct(c.att);$('o3').textContent=pct(c.m);$('o4').textContent=money(c.price);$('o5').textContent=pct(c.rate);
+ $('full').textContent=money(c.n*c.price);$('fullx').textContent=num(c.n)+' × '+money(c.price);
+ $('pres').textContent=num(c.present);$('presx').textContent=pct(c.att)+' · '+t('ph_m').toLowerCase()+' '+pct(c.m);
+ $('r1').textContent=num(c.rec);$('rn').textContent=t('ph_on').replace('{n}',num(c.n));$('bar').style.width=Math.min(100,c.rec/c.n*100)+'%';
+ $('k1').textContent=num(c.present);$('k2').textContent=pct(c.m);$('k3').textContent=num(c.less);
+ $('r2').textContent=money(c.saved);$('r3').textContent='− '+money(c.fee);$('r4b').textContent=money(c.kept);$('r4').textContent='+ '+money(c.kept);
+ $('r5').textContent=c.rec>=c.n?t('ph_n0'):t('ph_n1');}
+['c1','c2','c3','c4','c5'].forEach(id=>$(id).addEventListener('input',calc));
+/* demo steps */
+function renderStep(){const n=step+1;
+ $('dstep').textContent=t('d_step').replace('{n}',n);$('dh').textContent=t('d'+n+'_h');$('dp').textContent=t('d'+n+'_p');$('dbt').textContent=t('d'+n+'_bt');$('dbx').textContent=t('d'+n+'_bx');
+ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',+s.dataset.s===step));
+ document.querySelectorAll('#bars button').forEach((b,i)=>{b.classList.toggle('on',i===step);b.classList.toggle('done',i<step)});
+ document.querySelectorAll('#tabs button').forEach((b,i)=>b.classList.toggle('on',i===step));
+ $('dback').style.display=step===0?'none':'';$('dnext').style.display=step===3?'none':'';$('dtalk').style.display=step===3?'':'none';}
+$('dnext').onclick=()=>{step=Math.min(3,step+1);renderStep()};$('dback').onclick=()=>{step=Math.max(0,step-1);renderStep()};$('drestart').onclick=()=>{step=0;renderStep()};
+document.querySelectorAll('#bars button').forEach((b,i)=>b.onclick=()=>{step=i;renderStep()});
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>{step=i;renderStep()});
+/* process */
+function renderPr(){$('prlist').innerHTML=[1,2,3,4,5].map(i=>`<button class="prbtn ${i-1===pr?'on':''}" data-p="${i-1}"><span class="n">${i}</span>${t('pr'+i)}</button>`).join('');
+ const n=pr+1;$('prpanel').innerHTML=`<div class="pop"><div class="nb">0${n}</div><h3>${t('pr'+n)}</h3><p class="d">${t('pr'+n+'_p')}</p><div class="get"><small>${t('pr_get')}</small>${t('pr'+n+'_x')}</div><button class="btn lime" data-open>${t('pr_cta')}</button></div>`;
+ document.querySelectorAll('.prbtn').forEach(b=>b.onclick=()=>{pr=+b.dataset.p;renderPr()});bindOpen();}
+/* faq */
+let all=false;
+function faqText(){document.querySelectorAll('.fcard').forEach(c=>{c.querySelector('.tg').textContent=t(c.classList.contains('open')?'f_hide':'f_read')});$('fmore').textContent=t(all?'f_less':'f_all')}
+document.querySelectorAll('.fcard .tg').forEach(b=>b.onclick=()=>{b.closest('.fcard').classList.toggle('open');faqText()});
+$('fmore').onclick=()=>{all=!all;$('fcards').classList.toggle('all',all);faqText()};
+/* dialog */
+const dlg=$('dlg'),form=$('f');
+function bindOpen(){document.querySelectorAll('[data-open]').forEach(b=>{if(b._o)return;b._o=1;b.addEventListener('click',()=>{form.reset();$('er').textContent='';$('formpart').hidden=false;$('done').hidden=true;$('consentLabel').style.display='none';dlg.showModal()})})}
+$('close').onclick=()=>dlg.close();$('ok').onclick=()=>dlg.close();dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
+$('e').addEventListener('input',()=>$('consentLabel').style.display=$('e').value.trim()?'block':'none');
+form.addEventListener('submit',ev=>{ev.preventDefault();$('er').textContent='';
+ if(!$('t').value||!$('q').value||!$('p').value){$('er').textContent=t('e1');return}
+ if(!$('e').value.trim()||!$('e').checkValidity()){$('er').textContent=t('e2');return}
+ if(!$('cc').checked){$('er').textContent=t('e3');return}
+ const tx=s=>s.options[s.selectedIndex].text;
+ $('sm').textContent=tx($('t'))+' · '+tx($('q'))+' '+t('m_events')+' · '+tx($('p')).toLowerCase()+'.';
+ $('formpart').hidden=true;$('done').hidden=false});
+/* i18n */
+function applyLang(l){lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=t(el.dataset.i)});
+ document.querySelectorAll('[data-ip]').forEach(el=>el.placeholder=t(el.dataset.ip));
+ $('close').setAttribute('aria-label',t('m_close'));
+ $('langFR').classList.toggle('active',l==='fr');$('langEN').classList.toggle('active',l==='en');
+ calc();renderStep();renderPr();faqText();heroNums(false);}
+$('langFR').onclick=()=>applyLang('fr');$('langEN').onclick=()=>applyLang('en');
+/* hero numbers */
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function heroNums(anim){const d={n:200,att:85,m:6,price:28,rate:15};const rec=Math.round(d.n*d.att/100*(1+d.m/100));const saved=(d.n-rec)*d.price;const kept=saved-Math.round(saved*d.rate/100);
+ const set=(id,v,f)=>{const el=$(id);if(!anim||reduced){el.textContent=f(v);return}let t0=null;const run=ts=>{if(!t0)t0=ts;const k=Math.min((ts-t0)/1100,1);el.textContent=f(v*k);if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)};
+ set('hc1',rec,x=>num(x));set('hc2',d.m,x=>pct(Math.round(x)));set('hc3',kept,x=>money(x));}
+/* scrolling nav */
+const nav=document.querySelector('nav');
+document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',ev=>{ev.preventDefault();
+ const s=$(b.dataset.section);if(!s)return;if(b.dataset.go){step=+b.dataset.go;renderStep()}
+ const top=b.dataset.section==='accueil'?0:Math.max(0,s.getBoundingClientRect().top+scrollY-nav.offsetHeight+1);
+ scrollTo({top,behavior:'instant'})}));
+const lb=[...document.querySelectorAll('.links [data-section]')],secs=lb.map(b=>$(b.dataset.section));
+const upd=()=>{const y=nav.offsetHeight+innerHeight*.3;let cur=-1;secs.forEach((el,i)=>{if(el.getBoundingClientRect().top<=y)cur=i});lb.forEach((b,i)=>b.classList.toggle('on',i===cur))};
+addEventListener('scroll',upd,{passive:true});
+bindOpen();applyLang('fr');heroNums(true);upd();
+})();
+</script></body></html>
